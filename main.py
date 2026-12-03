@@ -10,7 +10,7 @@ nltk.download('punkt')
 
 lemmatizer = WordNetLemmatizer()
 
-topic = input("What topic do you wanna talk about?\n")
+topic = input("What topic do you wanna talk about?: ")
 text = wikipedia.page(topic).content
 
 def get_lemma(sentence):
@@ -35,17 +35,18 @@ def process(text, question):
     values_flat = values.flatten()
     values_flat.sort()
     coefficient = values_flat[-2]
-    if coefficient> 0.3:
+    if coefficient > 0.3:
         return sentence_tokens[index]
 
 
 while True:
+
     question = input(f"What do you want to know about {topic}?\n")
+    if question.lower().strip() == "quit":
+        break
     output = process(text, question)
     if output:
         print(output)
-    elif question.lower().strip() == "quit":
-        break
     else:
         print("I don't know")
 
