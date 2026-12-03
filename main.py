@@ -12,11 +12,6 @@ wikipedia.set_user_agent("WikiNLPChatbot/1.0 (https://github.com; student@exampl
 
 lemmatizer = WordNetLemmatizer()
 
-# topic = (input("What topic do you wanna talk about?: "))
-# cleaned_topic = topic.title()
-# text = wikipedia.page(cleaned_topic, auto_suggest=False).content
-# base_sentences = nltk.sent_tokenize(text)
-
 def get_lemma(sentence):
     sentence_lemma = []
     tokens = nltk.word_tokenize(sentence.lower())
