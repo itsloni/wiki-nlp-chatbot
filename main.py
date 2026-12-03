@@ -1,4 +1,5 @@
 import nltk
+import wikipedia
 from nltk.stem import WordNetLemmatizer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -7,10 +8,10 @@ nltk.download('averaged_perceptron_tagger')
 nltk.download('wordnet')
 nltk.download('punkt')
 
-text = ("Originally, vegetables were collected from the wild by hunter-gatherers. Vegetables are all plants. "
-        "Vegetable can be eaten either raw or cooked.")
-
 lemmatizer = WordNetLemmatizer()
+
+topic = input("What topic do you wanna talk about?\n")
+text = wikipedia.page(topic).content
 
 def get_lemma(sentence):
     sentence_lemma = []
@@ -39,7 +40,13 @@ def process(text, question):
 
 
 while True:
-    question = input("What do you want to know?:\n ")
+    question = input(f"What do you want to know about {topic}?\n")
     output = process(text, question)
-    print(output)
+    if output:
+        print(output)
+    elif question.lower().strip() == "quit":
+        break
+    else:
+        print("I don't know")
+
 
