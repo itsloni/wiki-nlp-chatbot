@@ -3,19 +3,15 @@ from nltk.stem import WordNetLemmatizer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-nltk.download('punkt')
 nltk.download('averaged_perceptron_tagger')
 nltk.download('wordnet')
-
+nltk.download('punkt')
 
 text = ("Originally, vegetables were collected from the wild by hunter-gatherers. Vegetables are all plants. "
         "Vegetable can be eaten either raw or cooked.")
-question = "What are vegetables?"
+question = "Can you eat vegetables?"
 
 lemmatizer = WordNetLemmatizer()
-sentence_tokens = nltk.sent_tokenize(text)
-sentence_tokens.append(question)
-
 
 def get_lemma(sentence):
     sentence_lemma = []
@@ -28,20 +24,16 @@ def get_lemma(sentence):
             sentence_lemma.append(lemma)
     return sentence_lemma
 
+sentence_tokens = nltk.sent_tokenize(text)
+sentence_tokens.append(question)
+
 tv = TfidfVectorizer(tokenizer=get_lemma)
-
-tf = tv.fit_transform(sentence_tokens)
-
-# print(tf.toarray()) # This is to just view the array the "TfidfVectorizer" did
-
+tf = tv.fit_transform(sentence_tokens) # print(tf.toarray()) # This is to just view the array the "TfidfVectorizer" did
 values = cosine_similarity(tf[-1], tf)
 index = values.argsort()[0][-2]
-
 values_flat = values.flatten()
 values_flat.sort()
 coefficient = values_flat[-2]
-
-
 if coefficient> 0.3:
     print(sentence_tokens[index])
 
