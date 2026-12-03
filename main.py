@@ -9,7 +9,6 @@ nltk.download('punkt')
 
 text = ("Originally, vegetables were collected from the wild by hunter-gatherers. Vegetables are all plants. "
         "Vegetable can be eaten either raw or cooked.")
-question = "Can you eat vegetables?"
 
 lemmatizer = WordNetLemmatizer()
 
@@ -24,17 +23,23 @@ def get_lemma(sentence):
             sentence_lemma.append(lemma)
     return sentence_lemma
 
-sentence_tokens = nltk.sent_tokenize(text)
-sentence_tokens.append(question)
+def process(text, question):
+    sentence_tokens = nltk.sent_tokenize(text)
+    sentence_tokens.append(question)
 
-tv = TfidfVectorizer(tokenizer=get_lemma)
-tf = tv.fit_transform(sentence_tokens) # print(tf.toarray()) # This is to just view the array the "TfidfVectorizer" did
-values = cosine_similarity(tf[-1], tf)
-index = values.argsort()[0][-2]
-values_flat = values.flatten()
-values_flat.sort()
-coefficient = values_flat[-2]
-if coefficient> 0.3:
-    print(sentence_tokens[index])
+    tv = TfidfVectorizer(tokenizer=get_lemma)
+    tf = tv.fit_transform(sentence_tokens) # print(tf.toarray()) # This is to just view the array the "TfidfVectorizer" did
+    values = cosine_similarity(tf[-1], tf)
+    index = values.argsort()[0][-2]
+    values_flat = values.flatten()
+    values_flat.sort()
+    coefficient = values_flat[-2]
+    if coefficient> 0.3:
+        return sentence_tokens[index]
 
+
+while True:
+    question = input("What do you want to know?:\n ")
+    output = process(text, question)
+    print(output)
 
