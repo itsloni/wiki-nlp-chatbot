@@ -8,7 +8,7 @@ nltk.download('averaged_perceptron_tagger')
 nltk.download('wordnet')
 
 
-text = ("Originally, vegetables were collected from the wild by hunter-gatherers. Vegetables are all plants."
+text = ("Originally, vegetables were collected from the wild by hunter-gatherers. Vegetables are all plants. "
         "Vegetable can be eaten either raw or cooked.")
 question = "What are vegetables?"
 
@@ -32,9 +32,17 @@ tv = TfidfVectorizer(tokenizer=get_lemma)
 
 tf = tv.fit_transform(sentence_tokens)
 
-print(tf.toarray())
+# print(tf.toarray()) # This is to just view the array the "TfidfVectorizer" did
 
 values = cosine_similarity(tf[-1], tf)
-print(values)
+index = values.argsort()[0][-2]
+
+values_flat = values.flatten()
+values_flat.sort()
+coefficient = values_flat[-2]
+
+
+if coefficient> 0.3:
+    print(sentence_tokens[index])
 
 
