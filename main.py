@@ -12,11 +12,10 @@ text = ("Originally, vegetables were collected from the wild by hunter-gatherers
         "Vegetable can be eaten either raw or cooked.")
 question = "What are vegetables?"
 
-
-sentence_tokens = nltk.sent_tokenize(text)
-sentence_tokens_que = sentence_tokens.append(question)
-
 lemmatizer = WordNetLemmatizer()
+sentence_tokens = nltk.sent_tokenize(text)
+sentence_tokens.append(question)
+
 
 def get_lemma(sentence):
     sentence_lemma = []
@@ -31,11 +30,11 @@ def get_lemma(sentence):
 
 tv = TfidfVectorizer(tokenizer=get_lemma)
 
-tf = tv.fit_transform(sentence_tokens_que)
+tf = tv.fit_transform(sentence_tokens)
 
 print(tf.toarray())
 
-values = cosine_similarity(tf-1, tf)
+values = cosine_similarity(tf[-1], tf)
 print(values)
 
 
