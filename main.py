@@ -12,10 +12,10 @@ wikipedia.set_user_agent("WikiNLPChatbot/1.0 (https://github.com; student@exampl
 
 lemmatizer = WordNetLemmatizer()
 
-topic = (input("What topic do you wanna talk about?: "))
-cleaned_topic = topic.title()
-text = wikipedia.page(cleaned_topic, auto_suggest=False).content
-base_sentences = nltk.sent_tokenize(text)
+# topic = (input("What topic do you wanna talk about?: "))
+# cleaned_topic = topic.title()
+# text = wikipedia.page(cleaned_topic, auto_suggest=False).content
+# base_sentences = nltk.sent_tokenize(text)
 
 def get_lemma(sentence):
     sentence_lemma = []
@@ -43,13 +43,20 @@ def process(base_sentences_list, question):
 
 
 while True:
-    question = input(f"What do you want to know about {topic}?\n")
-    if question.lower().strip() == "quit":
+    topic = (input("What topic do you wanna talk about?: "))
+    cleaned_topic = topic.title()
+    if cleaned_topic.lower() == "quit":
         break
-    output = process(base_sentences, question.lower())
-    if output:
-        print(output)
-    else:
-        print("I don't know")
+    text = wikipedia.page(cleaned_topic, auto_suggest=False).content
+    base_sentences = nltk.sent_tokenize(text)
+    while True:
+        question = input(f"What do you want to know about {topic}?\n")
+        if question.lower().strip() == "quit":
+            break
+        output = process(base_sentences, question.lower())
+        if output:
+            print(output)
+        else:
+            print("I don't know")
 
 
