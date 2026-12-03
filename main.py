@@ -1,8 +1,11 @@
 import nltk
 from nltk.stem import WordNetLemmatizer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
 nltk.download('punkt')
-nltk.download('wordnet')
 nltk.download('averaged_perceptron_tagger')
+nltk.download('wordnet')
 
 
 text = ("Originally, vegetables were collected from the wild by hunter-gatherers. Vegetables are all plants."
@@ -11,6 +14,8 @@ question = "What are vegetables?"
 
 
 sentence_tokens = nltk.sent_tokenize(text)
+sentence_tokens_que = sentence_tokens.append(question)
+
 lemmatizer = WordNetLemmatizer()
 
 def get_lemma(sentence):
@@ -18,12 +23,19 @@ def get_lemma(sentence):
     tokens = nltk.word_tokenize(sentence.lower())
     pos_tags = nltk.pos_tag(tokens)
     for token, post_tag in zip(tokens, pos_tags):
-        tag = post_tag[1][0]
+        tag = post_tag[1][0].lower()
         if tag in ["n", "r", "v", "a"]:
             lemma = lemmatizer.lemmatize(token, tag)
             sentence_lemma.append(lemma)
     return sentence_lemma
 
+tv = TfidfVectorizer(tokenizer=get_lemma)
 
+tf = tv.fit_transform(sentence_tokens_que)
+
+print(tf.toarray())
+
+values = cosine_similarity(tf-1, tf)
+print(values)
 
 
