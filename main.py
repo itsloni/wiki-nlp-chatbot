@@ -12,6 +12,7 @@ lemmatizer = WordNetLemmatizer()
 
 topic = input("What topic do you wanna talk about?: ")
 text = wikipedia.page(topic).content
+base_sentences = nltk.sent_tokenize(text)
 
 def get_lemma(sentence):
     sentence_lemma = []
@@ -24,19 +25,19 @@ def get_lemma(sentence):
             sentence_lemma.append(lemma)
     return sentence_lemma
 
-def process(text, question):
-    sentence_tokens = nltk.sent_tokenize(text)
-    sentence_tokens.append(question)
+def process(base_sentences_list, question):
+
+    base_sentences_list.append(question)
 
     tv = TfidfVectorizer(tokenizer=get_lemma)
-    tf = tv.fit_transform(sentence_tokens) # print(tf.toarray()) # This is to just view the array the "TfidfVectorizer" did
+    tf = tv.fit_transform(base_sentences_list) # print(tf.toarray()) # This is to just view the array the "TfidfVectorizer" did
     values = cosine_similarity(tf[-1], tf)
     index = values.argsort()[0][-2]
     values_flat = values.flatten()
     values_flat.sort()
     coefficient = values_flat[-2]
     if coefficient > 0.3:
-        return sentence_tokens[index]
+        return base_sentences_list[index]
 
 
 while True:
@@ -44,7 +45,7 @@ while True:
     question = input(f"What do you want to know about {topic}?\n")
     if question.lower().strip() == "quit":
         break
-    output = process(text, question)
+    output = process(base_sentences, question)
     if output:
         print(output)
     else:
